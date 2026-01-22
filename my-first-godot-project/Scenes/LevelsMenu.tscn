@@ -1,0 +1,290 @@
+[gd_scene load_steps=13 format=3 uid="uid://cj54e0phm74ke"]
+
+[ext_resource type="Script" uid="uid://dxjylkkr7qn0y" path="res://Scripts/UI/SceneManager.gd" id="1_6b1oc"]
+[ext_resource type="FontFile" uid="uid://i45jy3quykf5" path="res://Assets/Fonts/pixel_operator/PixelOperator8-Bold.ttf" id="1_ba32p"]
+[ext_resource type="Script" uid="uid://bssosesbv1ou" path="res://Scripts/UI/LevelsMenuManager.gd" id="1_pvuln"]
+[ext_resource type="Texture2D" uid="uid://d3x0ci0v78esj" path="res://Assets/Sprites/UI/LongButton/LongButtonNormal.png" id="2_m1vj1"]
+[ext_resource type="Texture2D" uid="uid://ku6f4ixhp3g" path="res://Assets/Sprites/UI/LongButton/LongButtonPressed.png" id="3_876nn"]
+[ext_resource type="Texture2D" uid="uid://crj4af3a0m6ks" path="res://Assets/Sprites/UI/LongButton/LongButtonHover.png" id="4_6b1oc"]
+[ext_resource type="Texture2D" uid="uid://dfm1hgx2kmqg7" path="res://Assets/Sprites/UI/BigSquareButton/BigSquareButtonNormal.png" id="5_pvuln"]
+[ext_resource type="Texture2D" uid="uid://cp3vim62p17f5" path="res://Assets/Sprites/UI/LongButton/LongButtonDisabled.png" id="6_63f3x"]
+[ext_resource type="Texture2D" uid="uid://bhwxs4i33fkjx" path="res://Assets/Sprites/UI/BigSquareButton/BigSquareButtonPressed.png" id="6_xcnui"]
+[ext_resource type="Texture2D" uid="uid://lm3uhwg8msdv" path="res://Assets/Sprites/UI/BigSquareButton/BigSquareButtonHover.png" id="7_63f3x"]
+[ext_resource type="Texture2D" uid="uid://dihdq5mvwi0wi" path="res://Assets/Sprites/UI/BigSquareButton/BigSquareButtonDisabled.png" id="8_876nn"]
+[ext_resource type="FontFile" uid="uid://t7qnl0awe8my" path="res://Assets/Fonts/pixel_operator/PixelOperator8.ttf" id="8_m1vj1"]
+
+[node name="LevelsMenu" type="Control" node_paths=PackedStringArray("levelsButtons", "sceneManager")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = -576.0
+offset_bottom = -325.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pvuln")
+levelsButtons = [NodePath("Level01Button"), NodePath("Level02Button"), NodePath("Level03Button"), NodePath("Level04Button"), NodePath("Level05Button")]
+sceneManager = NodePath("SceneManager")
+
+[node name="Titel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 275.0
+offset_top = -151.0
+offset_right = 851.0
+offset_bottom = -51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ba32p")
+theme_override_font_sizes/font_size = 48
+text = "MY FIRST GAME
+WITH GODOT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_m1vj1")
+texture_pressed = ExtResource("3_876nn")
+texture_hover = ExtResource("4_6b1oc")
+texture_disabled = ExtResource("6_63f3x")
+
+[node name="Label" type="Label" parent="MainMenuButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -24.0
+offset_right = 128.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ba32p")
+theme_override_font_sizes/font_size = 24
+text = "MainMenu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -9.0
+offset_right = 564.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ba32p")
+theme_override_font_sizes/font_size = 48
+text = "Levels"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level01Button" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 92.0
+offset_right = 78.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_pvuln")
+texture_pressed = ExtResource("6_xcnui")
+texture_hover = ExtResource("7_63f3x")
+texture_disabled = ExtResource("8_876nn")
+
+[node name="Label" type="Label" parent="Level01Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_m1vj1")
+theme_override_font_sizes/font_size = 64
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level02Button" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 75.0
+offset_top = 94.0
+offset_right = 203.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_pvuln")
+texture_pressed = ExtResource("6_xcnui")
+texture_hover = ExtResource("7_63f3x")
+texture_disabled = ExtResource("8_876nn")
+
+[node name="Label" type="Label" parent="Level02Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -64.0
+offset_right = 63.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_m1vj1")
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level03Button" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 200.0
+offset_top = 94.0
+offset_right = 328.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_pvuln")
+texture_pressed = ExtResource("6_xcnui")
+texture_hover = ExtResource("7_63f3x")
+texture_disabled = ExtResource("8_876nn")
+
+[node name="Label" type="Label" parent="Level03Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_m1vj1")
+theme_override_font_sizes/font_size = 64
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level04Button" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 325.0
+offset_top = 94.0
+offset_right = 453.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_pvuln")
+texture_pressed = ExtResource("6_xcnui")
+texture_hover = ExtResource("7_63f3x")
+texture_disabled = ExtResource("8_876nn")
+
+[node name="Label" type="Label" parent="Level04Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_m1vj1")
+theme_override_font_sizes/font_size = 64
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level05Button" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 450.0
+offset_top = 94.0
+offset_right = 578.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_pvuln")
+texture_pressed = ExtResource("6_xcnui")
+texture_hover = ExtResource("7_63f3x")
+texture_disabled = ExtResource("8_876nn")
+
+[node name="Label" type="Label" parent="Level05Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_m1vj1")
+theme_override_font_sizes/font_size = 64
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SceneManager" type="Node" parent="."]
+script = ExtResource("1_6b1oc")
+
+[connection signal="pressed" from="MainMenuButton" to="SceneManager" method="MainMenu"]
+[connection signal="pressed" from="Level01Button" to="SceneManager" method="LevelOne"]
+[connection signal="pressed" from="Level02Button" to="SceneManager" method="LevelTwo"]
+[connection signal="pressed" from="Level03Button" to="SceneManager" method="LevelThree"]
+[connection signal="pressed" from="Level04Button" to="SceneManager" method="LevelFour"]
+[connection signal="pressed" from="Level05Button" to="SceneManager" method="LevelFive"]

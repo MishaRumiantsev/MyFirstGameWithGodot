@@ -1,0 +1,88 @@
+[gd_scene load_steps=14 format=4 uid="uid://cuhma2m3yh7x6"]
+
+[ext_resource type="Script" uid="uid://cpoe7p8tmp271" path="res://Scripts/PlayerMovement.gd" id="1_u4obp"]
+[ext_resource type="Texture2D" uid="uid://dhlflbrhv3uju" path="res://Assets/Sprites/icon.svg" id="2_r7slj"]
+[ext_resource type="Script" uid="uid://cwy8hkw7e2qyn" path="res://Scripts/Key.gd" id="4_7ukr5"]
+[ext_resource type="Texture2D" uid="uid://bej5c3fvvt3g7" path="res://Assets/Sprites/Key.png" id="4_r7slj"]
+[ext_resource type="Texture2D" uid="uid://c1nd1rh1v5dfr" path="res://Assets/Sprites/Box.png" id="6_y8eq8"]
+[ext_resource type="Script" uid="uid://usqk301ba0ri" path="res://Scripts/Exit.gd" id="7_c6m0d"]
+[ext_resource type="Texture2D" uid="uid://cenevu6vbdx7o" path="res://Assets/Sprites/Exit.png" id="8_5co6h"]
+[ext_resource type="TileSet" uid="uid://c3g6jusygthho" path="res://Assets/TileSets/Ground.tres" id="8_c6m0d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkv1p"]
+size = Vector2(10, 22)
+
+[sub_resource type="GDScript" id="GDScript_y8eq8"]
+script/source = "extends RigidBody2D
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1v4f8"]
+size = Vector2(32, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq25s"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8eq8"]
+size = Vector2(32, 32)
+
+[node name="TestScene" type="Node2D"]
+
+[node name="Key" type="Area2D" parent="."]
+position = Vector2(943, 267)
+script = ExtResource("4_7ukr5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Key"]
+texture = ExtResource("4_r7slj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key"]
+shape = SubResource("RectangleShape2D_vkv1p")
+
+[node name="Box" type="RigidBody2D" parent="."]
+position = Vector2(540, 460)
+can_sleep = false
+lock_rotation = true
+script = SubResource("GDScript_y8eq8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Box"]
+texture = ExtResource("6_y8eq8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Box"]
+shape = SubResource("RectangleShape2D_1v4f8")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(1128, 464)
+script = ExtResource("7_c6m0d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Exit"]
+texture = ExtResource("8_5co6h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("RectangleShape2D_bq25s")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(238, 452.99997)
+scale = Vector2(1, 0.9526466)
+script = ExtResource("1_u4obp")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_r7slj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, -1.0497175)
+shape = SubResource("RectangleShape2D_y8eq8")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+offset = Vector2(0, -50)
+zoom = Vector2(2.5, 2.5)
+position_smoothing_enabled = true
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAARAA8AAAAAAAEAAAAQAA8AAAAAAAEAAAAPAA8AAAAAAAEAAAAOAA8AAAACAAAAAAANAA8AAAACAAAAAAAMAA8AAAAAAAEAAAALAA8AAAAAAAEAAAAKAA8AAAACAAAAAAAJAA8AAAABAAAAAAAIAA8AAAABAAAAAAAHAA8AAAAAAAEAAAAGAA8AAAACAAAAAAASAA8AAAACAAAAAAATAA8AAAABAAAAAAAUAA8AAAACAAAAAAAVAA8AAAAAAAEAAAAWAA8AAAACAAAAAAAXAA8AAAABAAAAAAAYAA8AAAAAAAEAAAAZAA8AAAAAAAEAAAAaAA8AAAACAAAAAAAbAA8AAAABAAAAAAAcAA8AAAAAAAEAAAAdAA8AAAACAAAAAAAeAA8AAAABAAAAAAAfAA8AAAACAAAAAAAgAA8AAAABAAAAAAAhAA8AAAABAAAAAAAiAA8AAAACAAAAAAAjAA8AAAAAAAEAAAAFAA8AAAABAAAAAAAEAA8AAAAAAAEAAAADAA8AAAABAAAAAAACAA8AAAACAAAAAAABAA8AAAACAAAAAAAAAA8AAAAAAAEAAAD//w8AAAAAAAEAAAAkAA8AAAACAAAAAAAeAAoAAAACAAAAAAAdAAoAAAABAAAAAAAcAAoAAAAAAAEAAAAbAAwAAAABAAAAAAAaAAwAAAAAAAEAAAAZAAwAAAACAAAAAAAlAA8AAAABAAAAAAAmAA8AAAABAAAAAAAmAA4AAAACAAIAAAAmAA0AAAACAAIAAAAmAAwAAAACAAIAAAAmAAsAAAACAAIAAAAmAAoAAAACAAIAAAAmAAkAAAACAAIAAAAmAAcAAAACAAIAAAAmAAgAAAACAAIAAAD//w4AAAACAAIAAAD//w0AAAACAAIAAAD//wwAAAACAAIAAAD//wsAAAACAAIAAAD//woAAAACAAIAAAD//wkAAAACAAIAAAD//wgAAAACAAIAAAD//wcAAAACAAIAAAD//wYAAAACAAIAAAD//wUAAAACAAIAAAD//xAAAAAAAAAAAAAAABAAAAAAAAAAAAABABAAAAAAAAAAAAACABAAAAAAAAAAAAADABAAAAAAAAAAAAAEABAAAAAAAAAAAAAFABAAAAAAAAAAAAAGABAAAAAAAAAAAAAHABAAAAAAAAAAAAAIABAAAAAAAAAAAAAJABAAAAAAAAAAAAAKABAAAAAAAAAAAAALABAAAAAAAAAAAAAMABAAAAAAAAAAAAANABAAAAAAAAAAAAAOABAAAAAAAAAAAAAPABAAAAAAAAAAAAAQABAAAAAAAAAAAAARABAAAAAAAAAAAAASABAAAAAAAAAAAAATABAAAAAAAAAAAAAUABAAAAAAAAAAAAAVABAAAAAAAAAAAAAWABAAAAAAAAAAAAAXABAAAAAAAAAAAAAYABAAAAAAAAAAAAAZABAAAAAAAAAAAAAaABAAAAAAAAAAAAAbABAAAAAAAAAAAAAcABAAAAAAAAAAAAAdABAAAAAAAAAAAAAeABAAAAAAAAAAAAAfABAAAAAAAAAAAAAgABAAAAAAAAAAAAAhABAAAAAAAAAAAAAiABAAAAAAAAAAAAAjABAAAAAAAAAAAAAkABAAAAAAAAAAAAAlABAAAAAAAAAAAAAmABAAAAAAAAAAAAD+/xAAAAAAAAAAAAD9/xAAAAAAAAAAAAD+/w8AAAABAAAAAAD9/w8AAAABAAAAAAA=")
+tile_set = ExtResource("8_c6m0d")
+
+[connection signal="body_entered" from="Key" to="Key" method="_on_body_entered"]
+[connection signal="body_entered" from="Key" to="Key" method="onBodyEntered"]
+[connection signal="isPicked" from="Key" to="Exit" method="OpenExit"]
+[connection signal="body_entered" from="Exit" to="Exit" method="onBodyEntered"]
+[connection signal="body_exited" from="Exit" to="Exit" method="onBodyExit"]

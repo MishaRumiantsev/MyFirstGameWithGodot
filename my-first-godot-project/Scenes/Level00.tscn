@@ -1,0 +1,549 @@
+[gd_scene load_steps=37 format=4 uid="uid://cuhma2m3yh7x6"]
+
+[ext_resource type="Script" uid="uid://cwy8hkw7e2qyn" path="res://Scripts/GamePlay/Key.gd" id="1_n3ko7"]
+[ext_resource type="Texture2D" uid="uid://boogkqpnd4sfe" path="res://Assets/Sprites/Items/PortalKey.png" id="2_0sg5d"]
+[ext_resource type="Texture2D" uid="uid://c1nd1rh1v5dfr" path="res://Assets/Sprites/Items/Box.png" id="3_l3icu"]
+[ext_resource type="Script" uid="uid://usqk301ba0ri" path="res://Scripts/GamePlay/Portal.gd" id="4_h2kpd"]
+[ext_resource type="Texture2D" uid="uid://bm8kjtupvwm0" path="res://Assets/Sprites/World/PortalClose.png" id="5_1gdkn"]
+[ext_resource type="Script" uid="uid://cpoe7p8tmp271" path="res://Scripts/GamePlay/PlayerMovement.gd" id="6_bpkwp"]
+[ext_resource type="Texture2D" uid="uid://y107wtbeppfc" path="res://Assets/Sprites/Charachters/MiniDeer.png" id="7_n3ko7"]
+[ext_resource type="TileSet" uid="uid://c3g6jusygthho" path="res://Assets/TileSets/Ground.tres" id="8_1jyff"]
+[ext_resource type="TileSet" uid="uid://ceoj1qid633gq" path="res://Assets/TileSets/Tutorial.tres" id="9_6saey"]
+[ext_resource type="FontFile" uid="uid://i45jy3quykf5" path="res://Assets/Fonts/pixel_operator/PixelOperator8-Bold.ttf" id="10_5b6nf"]
+[ext_resource type="Script" uid="uid://mg0lfpyhocij" path="res://Scripts/GamePlay/Tutorial.gd" id="11_ta2xq"]
+[ext_resource type="Texture2D" uid="uid://d3x0ci0v78esj" path="res://Assets/Sprites/UI/LongButton/LongButtonNormal.png" id="12_cwsm1"]
+[ext_resource type="Texture2D" uid="uid://ku6f4ixhp3g" path="res://Assets/Sprites/UI/LongButton/LongButtonPressed.png" id="13_7wkww"]
+[ext_resource type="Texture2D" uid="uid://crj4af3a0m6ks" path="res://Assets/Sprites/UI/LongButton/LongButtonHover.png" id="14_vta5x"]
+[ext_resource type="Texture2D" uid="uid://cp3vim62p17f5" path="res://Assets/Sprites/UI/LongButton/LongButtonDisabled.png" id="15_0sg5d"]
+[ext_resource type="Script" uid="uid://cojswspsvl7c" path="res://Scripts/GamePlay/GameManager.gd" id="15_dk5ry"]
+[ext_resource type="Script" uid="uid://dxjylkkr7qn0y" path="res://Scripts/UI/SceneManager.gd" id="16_xehva"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkv1p"]
+size = Vector2(16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpkwp"]
+atlas = ExtResource("2_0sg5d")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31ee4"]
+atlas = ExtResource("2_0sg5d")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jyff"]
+atlas = ExtResource("2_0sg5d")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6saey"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpkwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31ee4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jyff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31ee4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_y8eq8"]
+script/source = "extends RigidBody2D
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1v4f8"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq25s"]
+size = Vector2(52, 59.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3ko7"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sg5d"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3icu"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2kpd"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gdkn"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6saey"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5b6nf"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta2xq"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwsm1"]
+atlas = ExtResource("7_n3ko7")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7wkww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3ko7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sg5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3icu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2kpd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gdkn")
+}],
+"loop": true,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6saey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5b6nf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta2xq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwsm1")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8eq8"]
+size = Vector2(27.5, 33.84503)
+
+[node name="Level_01" type="Node2D"]
+
+[node name="Key" type="Area2D" parent="."]
+position = Vector2(942, 244)
+script = ExtResource("1_n3ko7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_vkv1p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Key"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_6saey")
+frame_progress = 0.22400196
+
+[node name="Box" type="RigidBody2D" parent="."]
+position = Vector2(1275, 428)
+can_sleep = false
+lock_rotation = true
+script = SubResource("GDScript_y8eq8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Box"]
+texture = ExtResource("3_l3icu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Box"]
+shape = SubResource("RectangleShape2D_1v4f8")
+
+[node name="Portal" type="Area2D" parent="." node_paths=PackedStringArray("portalSprite")]
+z_index = -1
+position = Vector2(1028, 416)
+script = ExtResource("4_h2kpd")
+portalSprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="Portal"]
+texture = ExtResource("5_1gdkn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_bq25s")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(47.000004, 444)
+scale = Vector2(1.25, 1.25)
+script = ExtResource("6_bpkwp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_7wkww")
+animation = &"idle"
+frame_progress = 0.31789628
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(2, 6.6666465)
+shape = SubResource("RectangleShape2D_y8eq8")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+offset = Vector2(0, -50)
+zoom = Vector2(2.5, 2.5)
+limit_left = -200
+limit_right = 1500
+position_smoothing_enabled = true
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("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")
+tile_set = ExtResource("8_1jyff")
+
+[node name="Tutorial" type="Node" parent="."]
+
+[node name="TutorialSprites" type="TileMapLayer" parent="Tutorial"]
+tile_map_data = PackedByteArray("AAAPAA0AAAABAAIAAAD//wsAAAABAAAAAAACAAsAAAACAAAAAAD//wwAAAAAAAEAAAACAAwAAAABAAEAAAAQAAsAAAACAAEAAAARAAsAAAAAAAIAAAA=")
+tile_set = ExtResource("9_6saey")
+
+[node name="Move" type="Label" parent="Tutorial"]
+offset_left = -1.0
+offset_top = 372.0
+offset_right = 65.0
+offset_bottom = 395.0
+theme_override_fonts/font = ExtResource("10_5b6nf")
+text = "move"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Portal" type="Label" parent="Tutorial" node_paths=PackedStringArray("tutorialTileMap")]
+offset_left = 933.0
+offset_top = 330.0
+offset_right = 1133.0
+offset_bottom = 365.0
+theme_override_fonts/font = ExtResource("10_5b6nf")
+text = "Find crystal
+to open portal"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_ta2xq")
+tutorialTileMap = NodePath("../TutorialSprites")
+
+[node name="Jump" type="Label" parent="Tutorial"]
+offset_left = 510.0
+offset_top = 333.0
+offset_right = 576.0
+offset_bottom = 356.0
+theme_override_fonts/font = ExtResource("10_5b6nf")
+text = "jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndMenu" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Titel" type="Label" parent="EndMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -364.0
+offset_top = -239.00003
+offset_right = 364.0
+offset_bottom = -186.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99875325, 1.0156007)
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 52
+text = "Level completed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="TextureButton" parent="EndMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -166.0
+offset_right = 88.0
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("12_cwsm1")
+texture_pressed = ExtResource("13_7wkww")
+texture_hover = ExtResource("14_vta5x")
+texture_disabled = ExtResource("15_0sg5d")
+
+[node name="Label" type="Label" parent="EndMenu/NextButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 24
+text = "Next Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AgainButton" type="TextureButton" parent="EndMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -98.0
+offset_right = 88.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("12_cwsm1")
+texture_pressed = ExtResource("13_7wkww")
+texture_hover = ExtResource("14_vta5x")
+texture_disabled = ExtResource("15_0sg5d")
+
+[node name="Label" type="Label" parent="EndMenu/AgainButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 24
+text = "Again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="TextureButton" parent="EndMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -26.0
+offset_right = 88.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("12_cwsm1")
+texture_pressed = ExtResource("13_7wkww")
+texture_hover = ExtResource("14_vta5x")
+
+[node name="Label" type="Label" parent="EndMenu/MainMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 24
+text = "MainMenu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauzeMenu" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Titel" type="Label" parent="PauzeMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -331.0
+offset_top = -241.0
+offset_right = 397.0
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99875325, 1.0156007)
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 52
+text = "Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="TextureButton" parent="PauzeMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -166.0
+offset_right = 88.0
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("12_cwsm1")
+texture_pressed = ExtResource("13_7wkww")
+texture_hover = ExtResource("14_vta5x")
+
+[node name="Label" type="Label" parent="PauzeMenu/ContinueButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 24
+text = "Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AgainButton" type="TextureButton" parent="PauzeMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -98.0
+offset_right = 88.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("12_cwsm1")
+texture_pressed = ExtResource("13_7wkww")
+texture_hover = ExtResource("14_vta5x")
+
+[node name="Label" type="Label" parent="PauzeMenu/AgainButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 24
+text = "Again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="TextureButton" parent="PauzeMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -26.0
+offset_right = 88.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("12_cwsm1")
+texture_pressed = ExtResource("13_7wkww")
+texture_hover = ExtResource("14_vta5x")
+
+[node name="Label" type="Label" parent="PauzeMenu/MainMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_5b6nf")
+theme_override_font_sizes/font_size = 24
+text = "MainMenu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("endMenu", "pauseMenu", "nextButton")]
+script = ExtResource("15_dk5ry")
+endMenu = NodePath("../EndMenu")
+pauseMenu = NodePath("../PauzeMenu")
+nextButton = NodePath("../EndMenu/NextButton")
+
+[node name="SceneManager" type="Node" parent="GameManager"]
+script = ExtResource("16_xehva")
+
+[connection signal="body_entered" from="Key" to="Key" method="onBodyEntered"]
+[connection signal="isPicked" from="Key" to="Portal" method="OpenExit"]
+[connection signal="isPicked" from="Key" to="Tutorial/Portal" method="KeyIsPicked"]
+[connection signal="body_entered" from="Portal" to="Portal" method="onBodyEntered"]
+[connection signal="body_exited" from="Portal" to="Portal" method="onBodyExit"]
+[connection signal="pressed" from="EndMenu/NextButton" to="GameManager/SceneManager" method="NextButton"]
+[connection signal="pressed" from="EndMenu/AgainButton" to="GameManager/SceneManager" method="ReloadCurrentScene"]
+[connection signal="pressed" from="EndMenu/MainMenu" to="GameManager/SceneManager" method="MainMenu"]
+[connection signal="pressed" from="PauzeMenu/ContinueButton" to="GameManager" method="ClosePauseMenu"]
+[connection signal="pressed" from="PauzeMenu/AgainButton" to="GameManager/SceneManager" method="ReloadCurrentScene"]
+[connection signal="pressed" from="PauzeMenu/MainMenu" to="GameManager/SceneManager" method="MainMenu"]

@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://cuhma2m3yh7x6"]
+
+[ext_resource type="Script" uid="uid://cpoe7p8tmp271" path="res://Scripts/PlayerMovement.gd" id="1_u4obp"]
+[ext_resource type="Texture2D" uid="uid://dhlflbrhv3uju" path="res://Assets/Sprites/icon.svg" id="2_r7slj"]
+[ext_resource type="TileSet" uid="uid://j4e12kkk773r" path="res://Assets/TileSets/FirstTileeSet.tres" id="3_7ukr5"]
+[ext_resource type="Script" uid="uid://cwy8hkw7e2qyn" path="res://Scripts/Key.gd" id="4_7ukr5"]
+[ext_resource type="Texture2D" uid="uid://bej5c3fvvt3g7" path="res://Assets/Sprites/Key.png" id="4_r7slj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8eq8"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkv1p"]
+size = Vector2(10, 22)
+
+[node name="TestScene" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(568, 458)
+scale = Vector2(1, 0.9526466)
+script = ExtResource("1_u4obp")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_r7slj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_y8eq8")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+offset = Vector2(0, -100)
+position_smoothing_enabled = true
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("3_7ukr5")
+format = 2
+layer_0/name = "Ground"
+layer_0/tile_data = PackedInt32Array(983056, 1, 0, 983057, 1, 0, 983058, 1, 0, 983059, 1, 0, 983060, 1, 0, 983061, 1, 0, 983062, 1, 0, 983063, 1, 0, 983064, 1, 0, 983065, 1, 0, 983066, 1, 0, 983067, 1, 0, 983068, 1, 0, 983069, 1, 0, 983070, 1, 0, 983071, 1, 0, 983072, 1, 0, 983073, 1, 0, 983074, 1, 0, 983075, 1, 0, 983076, 1, 0, 983077, 1, 0, 983055, 1, 0, 983054, 1, 0, 983053, 1, 0, 983052, 1, 0, 983051, 1, 0, 983050, 1, 0, 983049, 1, 0, 983048, 1, 0, 983047, 1, 0, 983046, 1, 0, 983045, 1, 0, 851993, 1, 0, 851994, 1, 0, 851995, 1, 0, 851999, 1, 0, 852000, 1, 0, 852001, 1, 0, 720924, 1, 0, 720925, 1, 0, 851981, 1, 0, 851980, 1, 0, 851979, 1, 0)
+
+[node name="Key" type="Area2D" parent="."]
+script = ExtResource("4_7ukr5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Key"]
+texture = ExtResource("4_r7slj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key"]
+position = Vector2(660, 443)
+shape = SubResource("RectangleShape2D_vkv1p")
+
+[connection signal="body_entered" from="Key" to="Key" method="_on_body_entered"]
